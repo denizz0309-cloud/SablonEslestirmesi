@@ -1,0 +1,85 @@
+SABLON ESLESTIRME - C++ / OpenCV
+
+GOREV 1 - Alti yontem (fikstur_A)
+SQDIFF: merkez=(100,430), skor=19140.000, DOGRU (en yakin cep: dogru)
+SQDIFF_NORMED: merkez=(100,430), skor=0.000, DOGRU (en yakin cep: dogru)
+CCORR: merkez=(430,210), skor=84191776.000, DOGRU (en yakin cep: dogru)
+CCORR_NORMED: merkez=(100,320), skor=1.000, DOGRU (en yakin cep: dogru)
+CCOEFF: merkez=(210,210), skor=9637302.000, DOGRU (en yakin cep: dogru)
+CCOEFF_NORMED: merkez=(100,430), skor=0.999, DOGRU (en yakin cep: dogru)
+SQDIFF en dusuk, diger yontemler en yuksek skoru secer. Ham korelasyon aydinlik ve enerji farklarindan etkilenebilir. Normalize yontemler olcek etkisini azaltir; CCOEFF ortalamayi da cikarir.
+
+GOREV 2 - fikstur_A esik 0.8000
+NMS kutusu: 20, NMS ile bulunan cep: 20, dogru yonlu tespit: 20/20, ek yon/delik kontroluyle siniflandirma: 24/24
+Not: Siniflandirma icin ek kontroller tum ceplere uygulanir; esik farki ham NMS tespitleri uzerinden ayrica olculur.
+
+GOREV 2 - fikstur_B esik 0.6000
+NMS kutusu: 19, NMS ile bulunan cep: 19, dogru yonlu tespit: 17/17, ek yon/delik kontroluyle siniflandirma: 24/24
+Not: Siniflandirma icin ek kontroller tum ceplere uygulanir; esik farki ham NMS tespitleri uzerinden ayrica olculur.
+
+GOREV 2 - fikstur_B esik 0.8000
+NMS kutusu: 18, NMS ile bulunan cep: 18, dogru yonlu tespit: 17/17, ek yon/delik kontroluyle siniflandirma: 24/24
+Not: Siniflandirma icin ek kontroller tum ceplere uygulanir; esik farki ham NMS tespitleri uzerinden ayrica olculur.
+
+GOREV 3 - fikstur_A SSD
+Manuel: 182.2269 ms, OpenCV: 9.2240 ms
+Ortalama mutlak piksel farki: 0.0085, en buyuk: 2.0000
+Manuel konum: [66, 396] (dogru), OpenCV konum: [66, 396] (dogru)
+
+GOREV 3 - fikstur_A NCC
+Manuel: 170.1107 ms, OpenCV: 6.4532 ms
+Ortalama mutlak piksel farki: 0.0000, en buyuk: 0.0001
+Manuel konum: [66, 396] (dogru), OpenCV konum: [66, 396] (dogru)
+
+GOREV 3 - fikstur_B SSD
+Manuel: 173.2547 ms, OpenCV: 9.6638 ms
+Ortalama mutlak piksel farki: 0.0896, en buyuk: 4.0000
+Manuel konum: [506, 286] (dogru), OpenCV konum: [506, 286] (dogru)
+
+GOREV 3 - fikstur_B NCC
+Manuel: 168.7237 ms, OpenCV: 5.8231 ms
+Ortalama mutlak piksel farki: 0.0000, en buyuk: 0.0000
+Manuel konum: [506, 286] (dogru), OpenCV konum: [506, 286] (dogru)
+
+NCC, pencere ve sablon ortalamalarini cikarip varyanslarla normalize eder. Bu nedenle SSD'ye gore sabit parlaklik/kontrast degisimlerine daha dayaniklidir; egimli isik, gurultu ve bulaniklik yine sonucu etkileyebilir.
+
+GOREV 4/5 - konveyor_kolay / konveyor_sablonu
+Kare: 600, gercek hedef: 19, gecis esleme toleransi: +/-5 kare
+Cikti videosu: 4_konveyor_kolay_konveyor_sablonu_sayim.mp4
+0.5: sayilan=19, dogru hedef=19, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+0.6: sayilan=19, dogru hedef=19, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+0.7: sayilan=19, dogru hedef=19, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+0.8: sayilan=19, dogru hedef=19, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+0.9: sayilan=19, dogru hedef=19, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+Dusukten yuksege ilk hedef kaybi esigi: gozlenmedi
+Yuksekten dusuge ilk yanlis sayim esigi: gozlenmedi
+Kare pulun sayildigi en yuksek esik: gozlenmedi
+Altigen somunun sayildigi en yuksek esik: gozlenmedi
+
+GOREV 4/5 - konveyor_zor / konveyor_sablonu
+Kare: 600, gercek hedef: 14, gecis esleme toleransi: +/-5 kare
+Cikti videosu: 4_konveyor_zor_konveyor_sablonu_sayim.mp4
+0.5: sayilan=21, dogru hedef=14, kacan=0, kare pul=4, altigen=3, eslesmeyen=0
+0.6: sayilan=18, dogru hedef=14, kacan=0, kare pul=4, altigen=0, eslesmeyen=0
+0.7: sayilan=18, dogru hedef=14, kacan=0, kare pul=4, altigen=0, eslesmeyen=0
+0.8: sayilan=14, dogru hedef=14, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+0.9: sayilan=10, dogru hedef=10, kacan=4, kare pul=0, altigen=0, eslesmeyen=0
+Dusukten yuksege ilk hedef kaybi esigi: 0.9
+Yuksekten dusuge ilk yanlis sayim esigi: 0.7
+Kare pulun sayildigi en yuksek esik: 0.7
+Altigen somunun sayildigi en yuksek esik: 0.5
+
+GOREV 4/5 - konveyor_zor / fikstur_sablonu
+Kare: 600, gercek hedef: 14, gecis esleme toleransi: +/-5 kare
+Cikti videosu: 4_konveyor_zor_fikstur_sablonu_sayim.mp4
+0.5: sayilan=14, dogru hedef=14, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+0.6: sayilan=14, dogru hedef=14, kacan=0, kare pul=0, altigen=0, eslesmeyen=0
+0.7: sayilan=8, dogru hedef=8, kacan=6, kare pul=0, altigen=0, eslesmeyen=0
+0.8: sayilan=0, dogru hedef=0, kacan=14, kare pul=0, altigen=0, eslesmeyen=0
+0.9: sayilan=0, dogru hedef=0, kacan=14, kare pul=0, altigen=0, eslesmeyen=0
+Dusukten yuksege ilk hedef kaybi esigi: 0.7
+Yuksekten dusuge ilk yanlis sayim esigi: gozlenmedi
+Kare pulun sayildigi en yuksek esik: gozlenmedi
+Altigen somunun sayildigi en yuksek esik: gozlenmedi
+
+Sablon aranilan sahneden kirpilmalidir: fikstur ve bant farkli arka plan, kontrast ve parca boyutuna sahiptir. Karsilastirma tablolarinda fark gorulebilir.
